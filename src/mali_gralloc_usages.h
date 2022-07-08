@@ -195,6 +195,15 @@ namespace hidl_common = android::hardware::graphics::common::V1_1;
 #define GRALLOC_USAGE_PRIVATE_18 1ULL << 49
 #define GRALLOC_USAGE_PRIVATE_19 1ULL << 48
 
+
+#define RK_GRALLOC_USAGE_ALLOC_HEIGHT_ALIGN_MASK (GRALLOC_USAGE_PRIVATE_4 | GRALLOC_USAGE_PRIVATE_5)
+/*
+ * 表征 "当前调用 alloc() 的 client 要求 buffer 的 alloc_height 是 8 对齐.
+ */
+#define RK_GRALLOC_USAGE_ALLOC_HEIGHT_ALIGN_8 (GRALLOC_USAGE_PRIVATE_4)
+#define RK_GRALLOC_USAGE_ALLOC_HEIGHT_ALIGN_16 (GRALLOC_USAGE_PRIVATE_5)
+#define RK_GRALLOC_USAGE_ALLOC_HEIGHT_ALIGN_64 (GRALLOC_USAGE_PRIVATE_4 | GRALLOC_USAGE_PRIVATE_5)
+
 typedef enum
 {
 	/* 表征 client 要求 buffer 的 pixel_stride 是 16 对齐.
