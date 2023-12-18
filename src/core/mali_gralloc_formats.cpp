@@ -1764,7 +1764,8 @@ static uint64_t rk_gralloc_select_format(const int width,
 						I("to allocate AFBC buffer for fb_target_layer on 3399.");
 						internal_format = 
 							MALI_GRALLOC_FORMAT_INTERNAL_RGBA_8888
-							| MALI_GRALLOC_INTFMT_AFBC_BASIC;
+							| MALI_GRALLOC_INTFMT_AFBC_BASIC
+							| MALI_GRALLOC_INTFMT_AFBC_YUV_TRANSFORM;
 						break;
 					}
 
