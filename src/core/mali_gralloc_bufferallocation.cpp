@@ -127,6 +127,7 @@ static rect_t get_afbc_sb_size(alloc_type_t alloc_type, const uint8_t plane)
 static void adjust_rk_video_buffer_size(buffer_descriptor_t* const bufDescriptor, const format_info_t* format)
 {
 	const uint32_t pixel_stride = bufDescriptor->plane_info[0].byte_stride * 8 / (format->bpp[0]);
+        const uint32_t byte_stride = bufDescriptor->plane_info[0].byte_stride;
 	const uint32_t alloc_height = (bufDescriptor->plane_info)[0].alloc_height;
 	const uint32_t base_format = bufDescriptor->alloc_format & MALI_GRALLOC_INTFMT_FMT_MASK;
 	size_t size_needed_by_rk_video = 0;
@@ -145,6 +146,11 @@ static void adjust_rk_video_buffer_size(buffer_descriptor_t* const bufDescriptor
 		case MALI_GRALLOC_FORMAT_INTERNAL_NV16:
 		{
 			size_needed_by_rk_video = 2.5 * pixel_stride * alloc_height; // 根据 陈锦森的 要求
+			break;
+		}
+		case MALI_GRALLOC_FORMAT_INTERNAL_NV15:
+		{
+			size_needed_by_rk_video = 2 * byte_stride * alloc_height;
 			break;
 		}
 		default:

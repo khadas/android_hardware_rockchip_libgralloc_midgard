@@ -160,6 +160,13 @@ const format_info_t formats[] = {
 		.tile_size = 1, .has_alpha = false, .is_rgb = false, .is_yuv = true,
 		.afbc = true, .linear = true, .yuv_transform = false, .flex = true,
 	},
+        {
+                .id = MALI_GRALLOC_FORMAT_INTERNAL_NV15,
+                .npln = 2, .ncmp = { 1, 2, 0 }, .bps = 10, .bpp_afbc = { 0, 0, 0 }, .bpp = { 10, 20, 0 },
+                .hsub = 2, .vsub = 2, .align_w = 2, .align_h = 2, ALIGN_W_CPU_DEFAULT,
+                .tile_size = 1, .has_alpha = false, .is_rgb = false, .is_yuv = true,
+                .afbc = false, .linear = true, .yuv_transform = false, .flex = false,
+        },
 	/* 422 (10-bit) */
 	{
 		.id = MALI_GRALLOC_FORMAT_INTERNAL_Y210,
@@ -507,6 +514,19 @@ const format_ip_support_t formats_ip_support[] = {
 		.vpu_wr = F_LIN,
 		.cam_wr = F_NONE,
 	},
+        {
+                .id = MALI_GRALLOC_FORMAT_INTERNAL_NV15,
+                .cpu_rd = F_NONE,
+                .cpu_wr = F_NONE,
+                .gpu_rd = F_LIN,
+                .gpu_wr = F_NONE,
+                .dpu_rd = F_NONE,
+                .dpu_wr = F_NONE,
+                .dpu_aeu_wr = F_NONE,
+                .vpu_rd = F_NONE,
+                .vpu_wr = F_LIN,
+                .cam_wr = F_NONE,
+        },
 	/* 422 (10-bit) */
 	{
 		.id = MALI_GRALLOC_FORMAT_INTERNAL_Y210,

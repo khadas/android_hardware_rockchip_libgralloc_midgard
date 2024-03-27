@@ -126,6 +126,7 @@ typedef enum
 	MALI_GRALLOC_FORMAT_INTERNAL_YUV444_10BIT_I,
 
 	/* Add more internal formats here. */
+	MALI_GRALLOC_FORMAT_INTERNAL_NV15,
 
 	/* These are legacy 0.3 gralloc formats used only by the wrap/unwrap macros. */
 	MALI_GRALLOC_FORMAT_INTERNAL_YV12_WRAP,

@@ -77,6 +77,10 @@ extern "C"
 #define DRM_FORMAT_Q401 fourcc_code('Q', '4', '0', '1')
 #endif
 
+#ifndef DRM_FORMAT_NV15
+#define DRM_FORMAT_NV15 fourcc_code('N', 'V', '1', '5') /* 2x2 subsampled Cr:Cb plane */
+#endif
+
 /* ARM specific modifiers. */
 #ifndef DRM_FORMAT_MOD_VENDOR_ARM
 #define DRM_FORMAT_MOD_VENDOR_ARM    0x08

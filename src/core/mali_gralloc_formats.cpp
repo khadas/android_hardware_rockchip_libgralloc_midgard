@@ -577,6 +577,7 @@ bool is_subsampled_yuv(const uint32_t base_format)
 bool is_base_format_used_by_rk_video(const uint32_t base_format)
 {
 	if ( MALI_GRALLOC_FORMAT_INTERNAL_NV12 == base_format
+		|| MALI_GRALLOC_FORMAT_INTERNAL_NV15 == base_format
 		|| MALI_GRALLOC_FORMAT_INTERNAL_NV16 == base_format
 		|| MALI_GRALLOC_FORMAT_INTERNAL_YUV420_8BIT_I == base_format
 		|| MALI_GRALLOC_FORMAT_INTERNAL_YUV420_10BIT_I == base_format
@@ -1664,8 +1665,8 @@ static uint64_t rk_gralloc_select_format(const int width,
 	}
 	else if ( HAL_PIXEL_FORMAT_YCrCb_NV12_10 == req_format )
 	{
-		I("to use 'MALI_GRALLOC_FORMAT_INTERNAL_P010' as internal_format for req_format of 'HAL_PIXEL_FORMAT_YCrCb_NV12_10'");
-		internal_format = MALI_GRALLOC_FORMAT_INTERNAL_P010; // 但实际上 这两种格式在 buffer layout 上 并不相同.
+                I("to use 'MALI_GRALLOC_FORMAT_INTERNAL_NV15' as internal_format for req_format of 'HAL_PIXEL_FORMAT_YCrCb_NV12_10'");
+                internal_format = MALI_GRALLOC_FORMAT_INTERNAL_NV15;
 	}
         else if ( req_format == HAL_PIXEL_FORMAT_IMPLEMENTATION_DEFINED )
 	{
