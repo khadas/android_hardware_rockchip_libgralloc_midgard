@@ -206,22 +206,24 @@ namespace hidl_common = android::hardware::graphics::common::V1_1;
 
 typedef enum
 {
-	/* 表征 client 要求 buffer 的 pixel_stride 是 16 对齐.
+	/* 表征 client 要求 buffer 的 byte_stride 是 16 对齐.
 	 * 仅 配合 HAL_PIXEL_FORMAT_YCrCb_NV12 等特定 rk_video_formats 使用.
 	 */
 	RK_GRALLOC_USAGE_STRIDE_ALIGN_16 = GRALLOC_USAGE_PRIVATE_10,
-	/* 表征 client 要求 buffer 的 pixel_stride 是 128 对齐.
+	/* 表征 client 要求 buffer 的 byte_stride 是 128 对齐.
 	 * 仅 配合 HAL_PIXEL_FORMAT_YCrCb_NV12 等特定 rk_video_formats 使用.
 	 */
 	RK_GRALLOC_USAGE_STRIDE_ALIGN_128 = GRALLOC_USAGE_PRIVATE_9,
-	/* 表征 client 要求 buffer 的 pixel_stride 是 256 的奇数倍.
+	/* 表征 client 要求 buffer 的 byte_stride 是 256 的奇数倍.
 	 * 仅 配合 HAL_PIXEL_FORMAT_YCrCb_NV12 等特定 rk_video_formats 使用.
 	 */
 	RK_GRALLOC_USAGE_STRIDE_ALIGN_256_ODD_TIMES = GRALLOC_USAGE_PRIVATE_8,
-	/* 表征 client 要求 buffer 的 pixel_stride 是 64 对齐.
+	/* 表征 client 要求 buffer 的 byte_stride 是 64 对齐.
 	 * 仅 配合 HAL_PIXEL_FORMAT_YCrCb_NV12 等特定 rk_video_formats 使用.
 	 */
 	RK_GRALLOC_USAGE_STRIDE_ALIGN_64 = GRALLOC_USAGE_PRIVATE_7,
+
+	RK_GRALLOC_USAGE_STRIDE_ALIGN_128_ODD_TIMES_PLUS_64 = GRALLOC_USAGE_PRIVATE_15,
 
 	/* 表征 "当前 调用 alloc() 的 client 通过 width 指定了其预期的 buffer stride",
 	 * 即要求 gralloc 遵循 rk_implicit_alloc_semantic (即 满足 implicit_requirement_for_rk_gralloc_allocate).

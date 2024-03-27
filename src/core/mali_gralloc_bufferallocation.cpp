@@ -603,44 +603,6 @@ static void calc_allocation_size(const int width,
 				plane_info[plane].byte_stride = GRALLOC_ALIGN(plane_info[plane].byte_stride * format.tile_size, stride_align) / format.tile_size;
 			}
 
-			if ( usage_flag_for_stride_alignment != 0 )
-			{
-				uint32_t aligned_pixel_stride = 0;
-
-				switch ( usage_flag_for_stride_alignment )
-				{
-				case RK_GRALLOC_USAGE_STRIDE_ALIGN_16:
-					aligned_pixel_stride = GRALLOC_ALIGN(width, 16);
-					break;
-
-				case RK_GRALLOC_USAGE_STRIDE_ALIGN_64:
-					aligned_pixel_stride = GRALLOC_ALIGN(width, 64);
-					break;
-
-				case RK_GRALLOC_USAGE_STRIDE_ALIGN_128:
-					aligned_pixel_stride = GRALLOC_ALIGN(width, 128);
-					break;
-
-				case RK_GRALLOC_USAGE_STRIDE_ALIGN_256_ODD_TIMES:
-					aligned_pixel_stride = ( (width + 255) & (~255) ) | (256);
-					break;
-
-				default:
-					MY_E("unexpected 'usage_flag_for_stride_alignment': 0x%" PRIx64,
-					  usage_flag_for_stride_alignment);
-					break;
-				}
-
-				if ( 0 == plane )
-				{
-					plane_info[plane].byte_stride = aligned_pixel_stride * format.bpp[plane] / 8;
-				}
-				else // for sub-sample (sub-sampled) planes.
-				{
-					plane_info[plane].byte_stride = aligned_pixel_stride * format.bpp[plane] / 8 / format.hsub;
-				}
-			}
-
 			/*
 			 * Update YV12 stride with both CPU & HW usage due to constraint of chroma stride.
 			 * Width is anyway aligned to 16px for luma and chroma (has_cpu_usage).
@@ -651,6 +613,62 @@ static void calc_allocation_size(const int width,
 				                   plane_info[0].byte_stride,
 				                   stride_align,
 				                   &plane_info[plane].byte_stride);
+			}
+
+			if ( usage_flag_for_stride_alignment != 0 )
+			{
+				uint32_t byte_stride = plane_info[plane].byte_stride;
+
+				if ( 0 == plane )
+				{
+					switch ( usage_flag_for_stride_alignment )
+					{
+					case RK_GRALLOC_USAGE_STRIDE_ALIGN_16:
+						byte_stride = GRALLOC_ALIGN(byte_stride, 16);
+						break;
+
+					case RK_GRALLOC_USAGE_STRIDE_ALIGN_64:
+						byte_stride = GRALLOC_ALIGN(byte_stride, 64);
+						break;
+
+					case RK_GRALLOC_USAGE_STRIDE_ALIGN_128:
+						byte_stride = GRALLOC_ALIGN(byte_stride, 128);
+						break;
+
+					case RK_GRALLOC_USAGE_STRIDE_ALIGN_256_ODD_TIMES:
+						byte_stride = ( (byte_stride + 255) & (~255) ) | (256);
+						break;
+
+					case RK_GRALLOC_USAGE_STRIDE_ALIGN_128_ODD_TIMES_PLUS_64:
+						byte_stride = RT_ALIGN_ODD(byte_stride, 128) + 64;
+						break;
+
+					default:
+						MY_E("unexpected 'usage_flag_for_stride_alignment': 0x%" PRIx64,
+						  usage_flag_for_stride_alignment);
+						break;
+					}
+
+					plane_info[plane].byte_stride = byte_stride;
+				}
+				else if ( 1 == plane )
+				{
+					if ( 2 == format.npln )
+					{
+						plane_info[plane].byte_stride =
+							plane_info[0].byte_stride / format.hsub * 2;
+						// "* 2": 因为 UV 分量在一个 plane 中.
+					}
+					else if ( 3 == format.npln )
+					{
+						plane_info[plane].byte_stride =
+							plane_info[0].byte_stride / format.hsub;
+					}
+				}
+				else if ( 2 == plane )
+				{
+					plane_info[plane].byte_stride = plane_info[0].byte_stride / format.hsub;
+				}
 			}
 		}
 		MALI_GRALLOC_LOGV("Byte stride: %d", plane_info[plane].byte_stride);
