@@ -534,6 +534,11 @@ static void calc_allocation_size(const int width,
 {
 	plane_info[0].offset = 0;
 
+	if ( is_stride_specified )
+	{
+		MALI_GRALLOC_LOGW("Do not use RK_GRALLOC_USAGE_SPECIFY_STRIDE, as it will soon no longer be supported.");
+	}
+
 	*size = 0;
 	for (uint8_t plane = 0; plane < format.npln; plane++)
 	{
