@@ -581,11 +581,13 @@ static void calc_allocation_size(const int width,
 #if 0
 				hw_align = format.is_yuv ? 128 : 64;
 #else
-				if ( is_base_format_used_by_rk_video(format.id) && is_stride_specified )
+				if ( is_base_format_used_by_rk_video(format.id)
+					&& (is_stride_specified
+						|| usage_flag_for_stride_alignment != 0) )
 				{
-					// 此时, 认为 client(rk_video_decoder 等) 通过 width 传入的 pixel_stride 是合理的,
+					// 此时, 认为 client(rk_video_decoder 等) 通过 rk_usages_for_align 设置的(预期的) byte_stride 是合理的,
 					// 可满足 GPU 等其他组件对 stride 的要求.
-					// 即 这里不需要再做更多的对齐处理.
+					// 即这里不做更多的对齐处理.
 					hw_align = 1;
 				}
 				else
