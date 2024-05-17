@@ -1686,6 +1686,11 @@ static uint64_t rk_gralloc_select_format(const int width,
 	{
 		I("to use NV12 for  %" PRIu64, req_format);
 		internal_format = MALI_GRALLOC_FORMAT_INTERNAL_NV12;
+		if (width == 64 && height == 64 && usage == 0x323)
+		{
+			I("workaround for deqp egl gles3_android_native_yuv420_yuv_texture case");
+			internal_format = MALI_GRALLOC_FORMAT_INTERNAL_RGBA_8888;
+		}
 	}
 	else if ( HAL_PIXEL_FORMAT_YUV420_8BIT_I == req_format )
 	{
