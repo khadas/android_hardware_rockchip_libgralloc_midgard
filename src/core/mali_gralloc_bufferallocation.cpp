@@ -159,7 +159,7 @@ static void adjust_rk_video_buffer_size(buffer_descriptor_t* const bufDescriptor
 
 	if ( size_needed_by_rk_video > bufDescriptor->size )
 	{
-		I("to enlarge size of rk_video_buffer with base_format(0x%x) from %zd to %zd",
+		MALI_GRALLOC_LOGV("to enlarge size of rk_video_buffer with base_format(0x%x) from %zd to %zd",
 		  base_format,
 		  bufDescriptor->size,
 		  size_needed_by_rk_video);
